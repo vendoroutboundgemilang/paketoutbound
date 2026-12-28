@@ -15,7 +15,7 @@ galeri.html                 Galeri         ->  /galeri
 blog.html                   Blog           ->  /blog
 kontak.html                 Kontak         ->  /kontak
 artikel/<slug>.html         6 artikel      ->  /artikel/<slug>
-paket/<slug>.html           15 detail paket ->  /paket/<slug>
+paket/<slug>.html           16 detail paket ->  /paket/<slug>
 assets/style-*.css          semua gaya tampilan (nama ber-hash agar tidak kena cache lama)
 assets/app-*.js             semua interaksi (menu, tab, FAQ, galeri, formulir WA)
 img/blog/                   gambar artikel blog
