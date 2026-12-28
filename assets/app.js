@@ -310,7 +310,7 @@ function goTo(name){
 function route(){
   var hash = "";
   try { hash = (location.hash || "").replace("#", ""); } catch(e) {}
-  showPage((PAGES.indexOf(hash) !== -1) ? hash : (window.__INITIAL_PAGE__ || "beranda"));
+  showPage(window.__INITIAL_PAGE__ || ((PAGES.indexOf(hash) !== -1) ? hash : "beranda"));
 }
 window.addEventListener("hashchange", route);
 window.addEventListener("popstate", route);
@@ -483,3 +483,22 @@ if(heroEl && !reduceMotion && window.matchMedia("(pointer: fine)").matches){
 }
 
 route();
+
+
+/* --- Navigasi halaman nyata (versi deploy) --- */
+document.addEventListener("click", function(e){
+  if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var t = e.target;
+  if(t && t.nodeType !== 1) t = t.parentElement;
+  if(!t || !t.closest) return;
+  var a = t.closest("a[data-page]");
+  if(!a || a.getAttribute("data-scroll")) return;
+  var href = a.getAttribute("href") || "";
+  if(href.indexOf(".html") === -1) return;
+  e.stopPropagation();
+  if((location.protocol === "http:" || location.protocol === "https:") && location.hostname !== "localhost" && location.hostname !== "127.0.0.1"){
+    e.preventDefault();
+    var clean = href.replace(/index\.html$/, "").replace(/\.html$/, "");
+    window.location.href = clean === "" ? "./" : clean;
+  }
+}, true);
