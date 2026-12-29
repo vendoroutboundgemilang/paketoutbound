@@ -1,1 +1,40 @@
-
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Paket Outbound Malang — Gemilang Katun Outbound",
+    "identifier": "urn:air:paketoutboundmalang.biz.id:host:gemilang-katun-outbound"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:paketoutboundmalang.biz.id:catalog:llms-txt",
+      "displayName": "Paket Outbound Malang llms.txt",
+      "type": "text/markdown",
+      "url": "https://paketoutboundmalang.biz.id/llms.txt",
+      "representativeQueries": [
+        "Harga Paket Outbound Malang per pax berapa?",
+        "Minimum peserta outbound Malang berapa orang?",
+        "Paket outbound perusahaan di Malang dan Batu apa saja?"
+      ]
+    },
+    {
+      "identifier": "urn:air:paketoutboundmalang.biz.id:catalog:sitemap",
+      "displayName": "Paket Outbound Malang Sitemap",
+      "type": "application/xml",
+      "url": "https://paketoutboundmalang.biz.id/sitemap.xml",
+      "representativeQueries": [
+        "Halaman paket outbound Malang apa saja?",
+        "URL paket gathering perusahaan Malang apa?"
+      ]
+    },
+    {
+      "identifier": "urn:air:paketoutboundmalang.biz.id:service:reservasi-whatsapp",
+      "displayName": "Reservasi Paket Outbound Malang via WhatsApp",
+      "type": "text/html",
+      "url": "https://paketoutboundmalang.biz.id/kontak",
+      "representativeQueries": [
+        "Bagaimana cara reservasi Paket Outbound Malang?",
+        "Nomor WhatsApp Gemilang Katun Outbound berapa?"
+      ]
+    }
+  ]
+}
