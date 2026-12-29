@@ -1,0 +1,524 @@
+var WA = "https://wa.me/6282211221909?text=";
+function waLink(msg){ return WA + encodeURIComponent(msg); }
+function waPaket(nama, locs){
+var loc = (locs && locs.length) ? " Lokasi pilihan: " + locs.join(" / ") + " (sebutkan pilihanmu)." : "";
+return waLink("Halo Alinda, saya ingin bertanya tentang " + nama + " (Paket Outbound Malang — Gemilang Katun Outbound)." + loc + " Tanggal kegiatan: ... Jumlah peserta: ... orang.");
+}
+
+var SERVICES = [{"tag": "Corporate Outbound", "slug": "paket-outbound-team-building", "name": "Outbound Perusahaan / Corporate Outbound", "img": (window.__BASE__||"")+"img/umum/corporate-team-building-batu-rombongan-mengikuti-team-building-terstruktur.webp", "alt": "Corporate Team Building Batu — rombongan mengikuti team building terstruktur bersama Gemilang Katun Outbound di Batu Malang", "desc": "Outbound perusahaan/corporate outbound dan gathering perusahaan dengan team building terstruktur, fasilitator, dan sesi refleksi. Offroad Jeep 4x4, paintball, dan rafting tersedia sebagai paket kombo/gabungan opsional.", "chips": ["Fasilitator team building", "Sesi refleksi", "Gathering perusahaan"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Gathering Karyawan", "slug": "paket-employee-gathering", "name": "Employee Gathering Malang", "img": (window.__BASE__||"")+"img/umum/corporate-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "alt": "Corporate Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang", "desc": "Employee gathering untuk mencairkan sekat antar-divisi lewat fun games, team building ringan, dan aktivitas rombongan di Malang & Batu. Dapat dikombinasikan dengan Offroad Jeep 4x4, paintball, maupun rafting.", "chips": ["Untuk karyawan & divisi", "Fun games + team building"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Gathering Keluarga", "slug": "paket-family-gathering", "name": "Family Gathering Malang", "img": (window.__BASE__||"")+"img/umum/paket-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "alt": "Paket Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang", "desc": "Family gathering ramah lintas usia dengan permainan keluarga di Malang & Batu. Dapat dikombinasikan dengan Offroad Jeep 4x4, paintball, maupun rafting sesuai usia dan kondisi peserta.", "chips": ["Ramah lintas usia", "Ritme santai"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Gathering Menginap 2D1N", "slug": "paket-outbound-gathering-menginap-2d1n", "name": "Paket Outbound Gathering Menginap 2D1N", "img": (window.__BASE__||"")+"img/umum/paket-outbound-gathering-menginap-2d1n-rombongan-mengikuti-gathering-dan.webp", "alt": "Paket Outbound Gathering Menginap 2D1N — rombongan mengikuti gathering dan team building bersama Gemilang Katun Outbound di Batu Malang", "desc": "Gathering dan outbound 2 hari 1 malam untuk rombongan di Malang dan Batu. Penginapan serta fasilitas disesuaikan dengan kebutuhan dan anggaran rombongan.", "chips": ["2 hari 1 malam", "Rundown disusun admin"], "locs": [], "price": "Mulai Rp325.000/pax"}, {"tag": "Sekolah & Komunitas", "slug": "paket-outbound-sekolah-komunitas", "name": "Outbound Sekolah dan Komunitas", "img": (window.__BASE__||"")+"img/umum/paket-outbound-dan-team-building-batu-rombongan-mengikuti-outbound.webp", "alt": "Paket Outbound dan Team Building Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang", "desc": "Outbound sekolah, kampus, karang taruna, alumni, dan komunitas dengan format menyesuaikan tujuan pembinaan.", "chips": ["Sekolah & kampus", "Karang taruna & alumni"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Strategi Tim", "slug": "paket-paintball-50-peluru", "name": "Paintball 50 Peluru", "img": (window.__BASE__||"")+"img/umum/paket-paintball-batu-peserta-bermain-paintball-dan-war-game.webp", "alt": "Paket Paintball Batu — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound", "desc": "Paintball beregu 50 peluru per peserta di Coban Talun, Coban Putri, Coban Rais, atau Coban Rondo. Bisa dipesan tersendiri, atau dijadikan paket kombo/gabungan dengan Offroad Jeep 4x4, outbound, team building, maupun gathering.", "chips": ["50 peluru per peserta", "Format beregu"], "locs": ["Coban Talun", "Coban Putri", "Coban Rais", "Coban Rondo"], "price": "Mulai Rp150.000/pax"}, {"tag": "War Game Airsoft", "slug": "paket-war-game-airsoft-gun", "name": "War Game (Air Soft Gun)", "img": (window.__BASE__||"")+"img/umum/war-game-malang-peserta-bermain-paintball-dan-war-game.webp", "alt": "War Game Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound", "desc": "War game airsoft Malang untuk rombongan: strategi beregu, briefing keselamatan, dan perlengkapan permainan. Pilihan lokasi dikonfirmasi admin saat reservasi.", "chips": ["Format beregu", "Briefing keselamatan", "Lokasi dikonfirmasi admin"], "locs": [], "price": "Mulai Rp100.000/pax"}, {"tag": "Adrenalin Air", "slug": "paket-rafting-12-km", "name": "Rafting Sungai Brantas 12 km", "img": (window.__BASE__||"")+"img/umum/arung-jeram-seru-sungai-brantas-batu-malang-rombongan-rafting.webp", "alt": "Arung Jeram Seru Sungai Brantas Batu Malang — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound", "desc": "Rafting khusus Sungai Brantas, Kota Batu, sepanjang 12 km. Bisa dipesan tersendiri, atau dijadikan paket kombo/gabungan dengan Offroad Jeep 4x4, outbound, team building, maupun gathering.", "chips": ["Jalur pengarungan 12 km", "Perlengkapan kegiatan"], "locs": ["Sungai Brantas, Kota Batu"], "price": "Rp225.000/pax"}, {"tag": "Offroad Jeep 4X4", "slug": "paket-offroad-jeep-4x4", "name": "Offroad Jeep 4x4", "img": (window.__BASE__||"")+"img/umum/fun-offroad-batu-malang-armada-jeep-4x4-gemilang-katun.webp", "alt": "Fun Offroad Batu Malang — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang", "desc": "Offroad Jeep 4x4 di Coban Talun, Bukit Jengkoang, atau Coban Rondo dengan driver berpengalaman dan briefing keselamatan. Bisa dipesan tersendiri, atau dijadikan paket kombo/gabungan dengan paintball, rafting, outbound, team building, maupun gathering.", "chips": ["Driver berpengalaman", "Briefing keselamatan", "Minimum 20 peserta"], "locs": ["Coban Talun", "Bukit Jengkoang", "Coban Rondo"], "price": "Mulai Rp200.000/pax"}, {"tag": "Menginap di Alam", "slug": "paket-camping-glamping", "name": "Camping dan Glamping Batu Malang", "img": (window.__BASE__||"")+"img/umum/paket-camping-dan-glamping-batu-tenda-camping-dan-glamping.webp", "alt": "Paket Camping dan Glamping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound", "desc": "Camping dan glamping rombongan di Coban Rondo, Coban Putri, atau Payung Pinus, bisa dirangkai outbound.", "chips": ["Bisa dirangkai outbound", "Untuk rombongan"], "locs": ["Coban Rondo", "Coban Putri", "Payung Pinus"], "price": "Harga hubungi admin"}, {"tag": "Outbound Pantai", "slug": "paket-outbound-pantai-malang-selatan", "name": "Outbound Pantai Malang Selatan", "img": (window.__BASE__||"")+"img/umum/paket-outbound-pantai-malang-selatan-rombongan-mengikuti-outbound-dan.webp", "alt": "Paket Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound", "desc": "Outbound rombongan yang bisa dipesan tersendiri di Kondangmerak, Wedi Awu, Goa Cina, Ngliyep, atau Teluk Asmara, pesisir selatan Malang.", "chips": ["Permainan tim di pantai", "Fasilitator rombongan"], "locs": ["Kondangmerak", "Wedi Awu", "Goa Cina", "Ngliyep", "Teluk Asmara"], "price": "Mulai Rp115.000/pax"}, {"tag": "Pencair Suasana", "slug": "paket-outbound-fun-games", "name": "Outbound Fun Games", "img": (window.__BASE__||"")+"img/umum/seru-dan-kompak-outbound-batu-rombongan-mengikuti-outbound-dan.webp", "alt": "Seru dan Kompak Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang", "desc": "Permainan kelompok ringan pencair suasana untuk gathering perusahaan, reuni, dan komunitas di Malang & Batu.", "chips": ["Fasilitator permainan", "Cocok lintas divisi"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Sehari Penuh", "slug": "paket-outbound-lengkap", "name": "Outbound Lengkap", "img": (window.__BASE__||"")+"img/umum/paket-outbound-batu-malang-rombongan-mengikuti-outbound-dan-fun.webp", "alt": "Paket Outbound Batu Malang — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang", "desc": "Paket outbound menyeluruh untuk rombongan besar: fun games, team building, dan aktivitas luar ruang satu hari.", "chips": ["Rundown satu hari", "Untuk rombongan besar"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Kendali Sendiri", "slug": "paket-atv-adventure", "name": "ATV Adventure", "img": (window.__BASE__||"")+"img/umum/atv-adventure-batu-malang-peserta-mengendarai-atv-di-jalur.webp", "alt": "ATV Adventure Batu Malang — peserta mengendarai ATV di jalur tanah dan sungai dengan pendampingan instruktur bersama Gemilang Katun Outbound", "desc": "Mengemudikan ATV sendiri di jalur khusus dengan pendampingan instruktur.", "chips": ["Jalur khusus ATV", "Pendampingan instruktur"], "locs": [], "price": "Harga hubungi admin"}, {"tag": "Ikon Jawa Timur", "slug": "paket-bromo-sunrise", "name": "Paket Wisata Bromo (Sunrise Hardtop)", "img": (window.__BASE__||"")+"img/umum/sewa-jeep-dan-outbound-bromo-rombongan-gathering-dan-outbound.webp", "alt": "Sewa Jeep dan Outbound Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo", "desc": "Paket Wisata Bromo berangkat dini hari dengan Hardtop untuk matahari terbit, bisa dirangkai outbound di Batu. Tersedia juga Paket Outbound Gathering dan Team Building di Bromo, harga via Admin.", "chips": ["Armada Hardtop", "Berangkat dini hari", "Gathering & team building di Bromo via Admin"], "locs": ["Bromo"], "price": "Mulai Rp350.000/pax"}, {"tag": "Sesuai Kebutuhan", "slug": "paket-custom-sekolah-kampus-eo", "name": "Paket Custom Sekolah / Kampus / EO", "img": (window.__BASE__||"")+"img/umum/paket-outbound-gathering-menginap-2d1n-rombongan-mengikuti-gathering-dan.webp", "alt": "Gathering dan Team Building Batu Malang — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang", "desc": "Format custom mengikuti agenda sekolah, kampus, dan event organizer — terhubung layanan Sekolah dan Komunitas.", "chips": ["Desain format custom", "Menyesuaikan agenda"], "locs": [], "price": "Mulai Rp85.000/pax"}, {"tag": "Wilayah Tambahan", "slug": "paket-outbound-mojokerto", "name": "Paket Outbound Mojokerto", "img": (window.__BASE__||"")+"img/umum/gathering-dan-outbound-batu-rombongan-mengikuti-outbound-dan-fun.webp", "alt": "Gathering dan Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang", "desc": "Pilihan wilayah tambahan di Trawas dan Pacet untuk rombongan perusahaan dari Surabaya, Gresik, dan Sidoarjo, dengan suasana seperti Batu dan Malang dan perjalanan lebih dekat. Kawasan utama kami tetap Malang dan Batu.", "chips": ["Trawas & Pacet", "Untuk rombongan perusahaan"], "locs": [], "price": "Mulai Rp85.000/pax"}];
+
+var FAQS = [
+  {q:"Berapa minimum peserta untuk booking?", a:"Minimum 20 peserta agar permainan dan dinamika kelompok berjalan optimal."},
+  {q:"Bagaimana cara mengetahui harga paketnya?", a:"<p>Harga resmi Gemilang Katun Outbound: paket outbound Malang mulai Rp85.000/pax, war game airsoft mulai Rp100.000/pax, dan outbound pantai Malang Selatan mulai Rp115.000/pax. Harga paintball mulai Rp150.000/pax, offroad mulai Rp200.000/pax, rafting Sungai Brantas Rp225.000/pax, Paket Outbound Gathering Menginap 2D1N mulai Rp325.000/pax, dan Paket Wisata Bromo mulai Rp350.000/pax. Paket Outbound Gathering dan Team Building di Bromo harganya via Admin.</p><p>Semua paket Gemilang Katun Outbound berlaku dengan minimum 20 peserta. Harga Paket Outbound Malang mulai Rp85.000/pax, dengan nilai akhir yang disesuaikan dengan pilihan aktivitas dan fasilitas — sampaikan tanggal, jumlah peserta, dan anggaran rombongan Anda melalui WhatsApp 0822-1122-1909 (Alinda), dan kami bantu susun opsi yang paling sesuai.</p><p>Harga di website adalah harga mulai. Harga akhir adalah harga yang tercantum pada invoice berdasarkan persetujuan antara klien dan Gemilang Katun Outbound sebelum acara.</p>"},
+  {q:"Apakah harga Rp85.000/pax dapat disesuaikan dengan anggaran rombongan kami?", a:"<p>Tentu dapat disesuaikan. Harga Paket Outbound Malang mulai Rp85.000/pax untuk minimum 20 peserta.</p><p>Nilai akhir mengikuti pilihan aktivitas dan fasilitas, dan kami bantu susun opsinya mengikuti anggaran rombongan Anda — sampaikan anggaran yang tersedia kepada Alinda melalui WhatsApp 0822-1122-1909.</p><p>Penyesuaian anggaran kami lakukan dengan mengubah komposisi paket secara terbuka. Pilihan yang lebih ringkas memprioritaskan kebutuhan utama acara, sedangkan penambahan aktivitas atau fasilitas tercermin pada nilai penawaran.</p>"},
+  {q:"Apakah beberapa aktivitas bisa digabung dalam satu hari?", a:"Bisa—fokus utama tetap Paket Outbound Malang dan Batu, sedangkan paintball, rafting, dan Offroad Jeep 4x4 juga bisa dipesan tersendiri. Kombinasinya fleksibel, misalnya paintball+offroad, offroad+rafting, atau gathering+offroad/paintball/rafting, dengan rundown satu hari yang disusun admin."},
+  {q:"Di mana lokasi kegiatan dan titik kumpulnya?", a:"<p>Lokasi layanan Gemilang Katun Outbound tersebar sesuai jenis kegiatannya.</p><ul class=\"loc-list\" aria-label=\"Lokasi tiap layanan Gemilang Katun Outbound\"><li><b>Paintball</b><span>Coban Talun, Coban Putri, Coban Rais, dan Coban Rondo</span></li><li><b>War game airsoft</b><span>Lokasi dikonfirmasi admin saat reservasi</span></li><li><b>Rafting</b><span>Khusus Sungai Brantas, Kota Batu</span></li><li><b>Offroad</b><span>Coban Talun, Bukit Jengkoang, dan Coban Rondo</span></li><li><b>Camping dan glamping</b><span>Coban Rondo, Coban Putri, dan Payung Pinus</span></li><li><b>Outbound pantai Malang Selatan</b><span>Kondangmerak, Wedi Awu, Goa Cina, Ngliyep, dan Teluk Asmara</span></li><li><b>Paket Outbound Mojokerto</b><span>Trawas dan Pacet; lokasi persis dikonfirmasi admin</span></li></ul><p>Paket Outbound Mojokerto melayani outbound Trawas dan outbound Pacet untuk rombongan perusahaan dari Surabaya, Gresik, dan Sidoarjo. Feel kegiatannya sama seperti Batu dan Malang, tetapi lokasinya lebih dekat sehingga hemat energi dan waktu perjalanan.</p><p>Titik kumpul dan rundown final dikonfirmasi admin Gemilang Katun Outbound saat reservasi. Area kumpul dilengkapi parkir luas, toilet, musholla, dan kantin/cafe.</p>"},
+  {q:"Apakah ada Paket Outbound Mojokerto di Trawas dan Pacet?", a:"<p>Ada. Gemilang Katun Outbound melayani Paket Outbound Mojokerto di Trawas dan Pacet, terutama untuk rombongan perusahaan dari Surabaya, Gresik, dan Sidoarjo yang ingin feel seperti Batu dan Malang tetapi tetap dekat dengan lokasi mereka.</p><p>Harga mulai Rp85.000/pax untuk minimum 20 peserta, dengan nilai akhir yang disesuaikan dengan pilihan aktivitas, fasilitas, dan anggaran rombongan Anda. Lokasi persis kegiatan dikonfirmasi admin saat reservasi.</p>"},
+  {q:"Kapan sebaiknya reservasi dilakukan?", a:"Reservasi disarankan 1–2 minggu sebelum tanggal kegiatan, terutama untuk akhir pekan dan musim liburan yang slotnya paling cepat penuh."},
+  {q:"Bagaimana jika cuaca berubah pada hari pelaksanaan?", a:"Bila prakiraan cuaca berubah, admin menyampaikan penyesuaian alur kegiatan dan area berkumpul pengganti sebelum hari pelaksanaan. Dengan begitu panitia dapat memberi kabar yang jelas kepada peserta sejak awal."}
+];
+
+var SHOWCASE = [{"img": (window.__BASE__||"")+"img/beranda/corporate-team-building-batu-rombongan-mengikuti-team-building-terstruktur.webp", "alt": "Corporate Team Building Batu — rombongan mengikuti team building terstruktur bersama Gemilang Katun Outbound di Batu Malang", "cap": "<b>Outbound team building.</b> Aktivitas terstruktur bersama fasilitator dan sesi refleksi — fokus utama Paket Outbound Malang Gemilang Katun Outbound."}, {"img": (window.__BASE__||"")+"img/beranda/corporate-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "alt": "Corporate Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang", "cap": "<b>Fun games &amp; gathering.</b> Permainan pencair suasana untuk corporate outbound, employee dan family gathering, sekolah, dan komunitas."}, {"img": (window.__BASE__||"")+"img/beranda/arung-jeram-seru-sungai-brantas-batu-malang-rombongan-rafting.webp", "alt": "Arung Jeram Seru Sungai Brantas Batu Malang — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound", "cap": "<b>Rafting Sungai Brantas.</b> Pengarungan 12 km di Kota Batu, Rp225.000/pax, bisa digabung rangkaian outbound satu hari."}, {"img": (window.__BASE__||"")+"img/beranda/paket-paintball-batu-peserta-bermain-paintball-dan-war-game.webp", "alt": "Paket Paintball Batu — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound", "cap": "<b>Paintball &amp; war game.</b> Strategi beregu di arena hutan pinus Batu — paintball mulai Rp150.000/pax, war game airsoft mulai Rp100.000/pax."}, {"img": (window.__BASE__||"")+"img/beranda/paket-camping-dan-glamping-batu-tenda-camping-dan-glamping.webp", "alt": "Paket Camping dan Glamping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound", "cap": "<b>Camping &amp; glamping.</b> Bermalam di alam Coban Rondo, Coban Putri, atau Payung Pinus, bisa dirangkai outbound rombongan."}, {"img": (window.__BASE__||"")+"img/beranda/paket-outbound-pantai-malang-selatan-rombongan-mengikuti-outbound-dan.webp", "alt": "Paket Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound", "cap": "<b>Outbound pantai Malang Selatan.</b> Team building dan beach games di Kondang Merak, Wedi Awu, Goa Cina, Ngliyep, dan Teluk Asmara."}, {"img": (window.__BASE__||"")+"img/beranda/sewa-jeep-dan-outbound-bromo-rombongan-gathering-dan-outbound.webp", "alt": "Sewa Jeep dan Outbound Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo", "cap": "<b>Bromo tour &amp; gathering.</b> Armada Jeep Hardtop untuk rombongan besar, bisa dirangkai outbound di Batu dan Malang."}, {"img": (window.__BASE__||"")+"img/beranda/fun-offroad-batu-malang-armada-jeep-4x4-gemilang-katun.webp", "alt": "Fun Offroad Batu Malang — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang", "cap": "<b>Offroad Jeep 4x4.</b> Paket mandiri yang juga bisa dijadikan paket kombo/gabungan dengan outbound — peserta duduk di belakang, driver yang bekerja."}];
+
+var GALLERY = [{"img": (window.__BASE__||"")+"img/galeri/seru-dan-kompak-outbound-batu-rombongan-mengikuti-outbound-dan.webp", "cat": "outbound", "label": "Outbound", "cap": "Seru dan Kompak Outbound Batu", "alt": "Seru dan Kompak Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-dan-gathering-batu-malang-rombongan-perusahaan-dan.webp", "cat": "gathering", "label": "Gathering", "cap": "Paket Outbound dan Gathering Batu Malang", "alt": "Paket Outbound dan Gathering Batu Malang — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/sensasi-arung-jeram-batu-rombongan-rafting-arung-jeram-sungai.webp", "cat": "rafting", "label": "Rafting", "cap": "Sensasi Arung Jeram Batu", "alt": "Sensasi Arung Jeram Batu — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paintball-batu-malang-peserta-bermain-paintball-dan-war-game.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Paintball Batu Malang", "alt": "Paintball Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/camping-dan-glamping-batu-tenda-camping-dan-glamping-rombongan.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Camping dan Glamping Batu", "alt": "Camping dan Glamping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/corporate-beach-outbound-dan-gathering-pantai-malang-selatan-rombongan.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Corporate Beach Outbound dan Gathering Pantai Malang Selatan", "alt": "Corporate Beach Outbound dan Gathering Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/piknik-dan-outbound-savana-bromo-rombongan-gathering-dan-outbound.webp", "cat": "bromo", "label": "Bromo", "cap": "Piknik dan Outbound Savana Bromo", "alt": "Piknik dan Outbound Savana Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/paket-fun-offroad-batu-armada-jeep-4x4-gemilang-katun.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Paket Fun Offroad Batu", "alt": "Paket Fun Offroad Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/atv-adventure-batu-malang-peserta-mengendarai-atv-di-jalur.webp", "cat": "atv", "label": "ATV", "cap": "ATV adventure jalur tanah", "alt": "ATV Adventure Batu Malang — peserta mengendarai ATV di jalur tanah dan sungai dengan pendampingan instruktur bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-dan-outbound-batu-rombongan-mengikuti-outbound-dan-fun.webp", "cat": "outbound", "label": "Outbound", "cap": "Gathering dan Outbound Batu", "alt": "Gathering dan Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-team-building-batu-rombongan-mengikuti-outbound-dan.webp", "cat": "gathering", "label": "Gathering", "cap": "Outbound dan Team Building Batu", "alt": "Outbound dan Team Building Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-rafting-lengkap-sungai-brantas-rombongan-rafting-arung-jeram.webp", "cat": "rafting", "label": "Rafting", "cap": "Paket Rafting Lengkap Sungai Brantas", "alt": "Paket Rafting Lengkap Sungai Brantas — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-paintball-batu-malang-peserta-bermain-paintball-dan-war.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Gathering Paintball Batu Malang", "alt": "Gathering Paintball Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-camping-dan-glamping-batu-tenda-camping-dan-glamping.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Paket Camping dan Glamping Batu", "alt": "Paket Camping dan Glamping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-dan-outbound-pantai-malang-selatan-rombongan-mengikuti-outbound.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Gathering dan Outbound Pantai Malang Selatan", "alt": "Gathering dan Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-glamping-di-kaki-bromo-rombongan-gathering-dan.webp", "cat": "bromo", "label": "Bromo", "cap": "Outbound dan Glamping di Kaki Bromo", "alt": "Outbound dan Glamping di Kaki Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/wisata-adventure-offroad-batu-armada-jeep-4x4-gemilang-katun.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Wisata Adventure Offroad Batu", "alt": "Wisata Adventure Offroad Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/seru-dan-kompak-outbound-batu-dengan-permainan-bola-raksasa.webp", "cat": "outbound", "label": "Outbound", "cap": "Seru dan Kompak Outbound Batu dengan permainan bola raksasa", "alt": "Seru dan Kompak Outbound Batu dengan permainan bola raksasa — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "cat": "gathering", "label": "Gathering", "cap": "Paket Outbound dan Gathering Batu", "alt": "Paket Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-rafting-batu-rombongan-rafting-arung-jeram-sungai.webp", "cat": "rafting", "label": "Rafting", "cap": "Outbound dan Rafting Batu", "alt": "Outbound dan Rafting Batu — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/kompetisi-paintball-batu-malang-peserta-bermain-paintball-dan-war.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Kompetisi Paintball Batu Malang", "alt": "Kompetisi Paintball Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-camping-dan-glamping-batu-malang-tenda-camping-dan.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Paket Camping dan Glamping Batu Malang", "alt": "Paket Camping dan Glamping Batu Malang — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-adventure-malang-selatan-rombongan-mengikuti-outbound-dan.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Outbound Adventure Malang Selatan", "alt": "Paket Outbound Adventure Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/petualangan-jeep-bromo-rombongan-gathering-dan-outbound-bersama-armada.webp", "cat": "bromo", "label": "Bromo", "cap": "Petualangan Jeep Bromo", "alt": "Petualangan Jeep Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/jelajah-alam-jeep-offroad-batu-armada-jeep-4x4-gemilang.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Jelajah Alam Jeep Offroad Batu", "alt": "Jelajah Alam Jeep Offroad Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-batu-malang-rombongan-mengikuti-outbound-dan-fun.webp", "cat": "outbound", "label": "Outbound", "cap": "Paket Outbound Batu Malang", "alt": "Paket Outbound Batu Malang — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/team-building-dan-gathering-batu-malang-rombongan-perusahaan-dan.webp", "cat": "gathering", "label": "Gathering", "cap": "Team Building dan Gathering Batu Malang", "alt": "Team Building dan Gathering Batu Malang — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/petualangan-rafting-batu-malang-rombongan-rafting-arung-jeram-sungai.webp", "cat": "rafting", "label": "Rafting", "cap": "Petualangan Rafting Batu Malang", "alt": "Petualangan Rafting Batu Malang — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-paintball-batu-malang-peserta-bermain-paintball-dan-war.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Paket Paintball Batu Malang", "alt": "Paket Paintball Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-camping-batu-tenda-camping-dan-glamping-rombongan.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Outbound dan Camping Batu", "alt": "Outbound dan Camping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-camping-pantai-malang-selatan-rombongan-mengikuti-outbound.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Outbound dan Camping Pantai Malang Selatan", "alt": "Outbound dan Camping Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-savana-bromo-rombongan-gathering-dan-outbound-bersama-armada.webp", "cat": "bromo", "label": "Bromo", "cap": "Gathering Savana Bromo", "alt": "Gathering Savana Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/fun-offroad-adventure-batu-armada-jeep-4x4-gemilang-katun.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Fun Offroad Adventure Batu", "alt": "Fun Offroad Adventure Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-dan-team-building-batu-rombongan-mengikuti-outbound.webp", "cat": "outbound", "label": "Outbound", "cap": "Paket Outbound dan Team Building Batu", "alt": "Paket Outbound dan Team Building Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-gathering-menginap-2d1n-rombongan-mengikuti-gathering-dan.webp", "cat": "gathering", "label": "Gathering", "cap": "Gathering dan Team Building Batu Malang", "alt": "Gathering dan Team Building Batu Malang — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/arung-jeram-seru-sungai-brantas-batu-malang-rombongan-rafting.webp", "cat": "rafting", "label": "Rafting", "cap": "Arung Jeram Seru Sungai Brantas Batu Malang", "alt": "Arung Jeram Seru Sungai Brantas Batu Malang — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/war-game-malang-peserta-bermain-paintball-dan-war-game.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "War Game Malang", "alt": "War Game Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/camping-view-pegunungan-batu-tenda-camping-dan-glamping-rombongan.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Camping View Pegunungan Batu", "alt": "Camping View Pegunungan Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-camping-dan-outbound-pantai-malang-selatan-rombongan-mengikuti.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Camping dan Outbound Pantai Malang Selatan", "alt": "Paket Camping dan Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-bromo-rombongan-gathering-dan-outbound-bersama-armada.webp", "cat": "bromo", "label": "Bromo", "cap": "Paket Outbound Bromo", "alt": "Paket Outbound Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/paket-jeep-offroad-batu-armada-jeep-4x4-gemilang-katun.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Paket Jeep Offroad Batu", "alt": "Paket Jeep Offroad Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/corporate-team-building-batu-rombongan-mengikuti-team-building-terstruktur.webp", "cat": "outbound", "label": "Outbound", "cap": "Corporate Team Building Batu", "alt": "Corporate Team Building Batu — rombongan mengikuti team building terstruktur bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/corporate-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "cat": "gathering", "label": "Gathering", "cap": "Corporate Outbound dan Gathering Batu", "alt": "Corporate Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/rafting-sungai-brantas-batu-rombongan-rafting-arung-jeram-sungai.webp", "cat": "rafting", "label": "Rafting", "cap": "Rafting Sungai Brantas Batu", "alt": "Rafting Sungai Brantas Batu — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/simulasi-tempur-aman-batu-malang-peserta-bermain-paintball-dan.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Simulasi Tempur Aman Batu Malang", "alt": "Simulasi Tempur Aman Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-glamping-lengkap-batu-tenda-camping-dan-glamping-rombongan.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Paket Glamping Lengkap Batu", "alt": "Paket Glamping Lengkap Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/family-gathering-dan-beach-games-pantai-malang-selatan-rombongan.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Family Gathering dan Beach Games Pantai Malang Selatan", "alt": "Family Gathering dan Beach Games Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/employee-gathering-bromo-rombongan-gathering-dan-outbound-bersama-armada.webp", "cat": "bromo", "label": "Bromo", "cap": "Employee Gathering Bromo", "alt": "Employee Gathering Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/wisata-offroad-batu-malang-armada-jeep-4x4-gemilang-katun.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Wisata Offroad Batu Malang", "alt": "Wisata Offroad Batu Malang — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-dan-team-building-batu-rombongan-mengikuti-team.webp", "cat": "outbound", "label": "Outbound", "cap": "Paket Outbound dan Team Building Batu", "alt": "Paket Outbound dan Team Building Batu — rombongan mengikuti team building terstruktur bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-rafting-batu-sungai-brantas-rombongan-rafting-arung-jeram.webp", "cat": "rafting", "label": "Rafting", "cap": "Paket Rafting Batu Sungai Brantas", "alt": "Paket Rafting Batu Sungai Brantas — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/war-game-malang-peserta-bermain-paintball-dan-war-game.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "War Game Malang", "alt": "War Game Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/healing-dan-camping-batu-tenda-camping-dan-glamping-rombongan.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Healing dan Camping Batu", "alt": "Healing dan Camping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-beach-outing-dan-team-building-pantai-malang-selatan.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Beach Outing dan Team Building Pantai Malang Selatan", "alt": "Paket Beach Outing dan Team Building Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-jeep-bromo-rombongan-gathering-dan-outbound-bersama.webp", "cat": "bromo", "label": "Bromo", "cap": "Outbound dan Jeep Bromo", "alt": "Outbound dan Jeep Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/jelajah-offroad-batu-armada-jeep-4x4-gemilang-katun-outbound.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Jelajah Offroad Batu", "alt": "Jelajah Offroad Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-dan-team-building-batu-rombongan-mengikuti-team-building.webp", "cat": "outbound", "label": "Outbound", "cap": "Gathering dan Team Building Batu", "alt": "Gathering dan Team Building Batu — rombongan mengikuti team building terstruktur bersama Gemilang Katun Outbound di Batu Malang"}, {"img": (window.__BASE__||"")+"img/galeri/team-building-paintball-batu-peserta-bermain-paintball-dan-war.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Team Building Paintball Batu", "alt": "Team Building Paintball Batu — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/wisata-camping-batu-tenda-camping-dan-glamping-rombongan-di.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Wisata Camping Batu", "alt": "Wisata Camping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/corporate-beach-outbound-dan-gathering-malang-selatan-rombongan-mengikuti.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Corporate Beach Outbound dan Gathering Malang Selatan", "alt": "Corporate Beach Outbound dan Gathering Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/sewa-jeep-dan-outbound-bromo-rombongan-gathering-dan-outbound.webp", "cat": "bromo", "label": "Bromo", "cap": "Sewa Jeep dan Outbound Bromo", "alt": "Sewa Jeep dan Outbound Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/offroad-adventure-batu-armada-jeep-4x4-gemilang-katun-outbound.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Offroad Adventure Batu", "alt": "Offroad Adventure Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/outbound-dan-paintball-batu-malang-peserta-bermain-paintball-dan.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Outbound dan Paintball Batu Malang", "alt": "Outbound dan Paintball Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/glamping-dan-camping-seru-batu-tenda-camping-dan-glamping.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Glamping dan Camping Seru Batu", "alt": "Glamping dan Camping Seru Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-pantai-wedi-awu-malang-selatan-rombongan-mengikuti.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Outbound Pantai Wedi Awu Malang Selatan", "alt": "Paket Outbound Pantai Wedi Awu Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/trip-dan-outbound-bromo-rombongan-gathering-dan-outbound-bersama.webp", "cat": "bromo", "label": "Bromo", "cap": "Trip dan Outbound Bromo", "alt": "Trip dan Outbound Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/petualangan-offroad-batu-armada-jeep-4x4-gemilang-katun-outbound.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Petualangan Offroad Batu", "alt": "Petualangan Offroad Batu — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/serunya-paintball-di-arena-hutan-pinus-batu-malang-peserta.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Serunya Paintball di Arena Hutan Pinus Batu Malang", "alt": "Serunya Paintball di Arena Hutan Pinus Batu Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/sensasi-bermalam-di-alam-batu-tenda-camping-dan-glamping.webp", "cat": "camping", "label": "Camping & Glamping", "cap": "Sensasi Bermalam di Alam Batu", "alt": "Sensasi Bermalam di Alam Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-dan-outbound-pantai-kondang-merak-rombongan-mengikuti-outbound-2.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Gathering dan Outbound Pantai Kondang Merak", "alt": "Gathering dan Outbound Pantai Kondang Merak — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/vendor-outbound-malang-untuk-gathering-bromo-rombongan-gathering-dan.webp", "cat": "bromo", "label": "Bromo", "cap": "Vendor Outbound Malang untuk Gathering Bromo", "alt": "Vendor Outbound Malang untuk Gathering Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/fun-offroad-batu-malang-armada-jeep-4x4-gemilang-katun.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Fun Offroad Batu Malang", "alt": "Fun Offroad Batu Malang — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-paintball-batu-peserta-bermain-paintball-dan-war-game.webp", "cat": "paintball", "label": "Paintball & War Game", "cap": "Paket Paintball Batu", "alt": "Paket Paintball Batu — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-pantai-malang-selatan-rombongan-mengikuti-outbound-dan.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Outbound Pantai Malang Selatan", "alt": "Paket Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/employee-gathering-bromo-rombongan-gathering-dan-outbound-bersama-armada-2.webp", "cat": "bromo", "label": "Bromo", "cap": "Employee Gathering Bromo", "alt": "Employee Gathering Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/paket-fun-offroad-batu-malang-armada-jeep-4x4-gemilang.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Paket Fun Offroad Batu Malang", "alt": "Paket Fun Offroad Batu Malang — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-pantai-malang-selatan-rombongan-mengikuti-outbound-dan-2.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Outbound Pantai Malang Selatan", "alt": "Paket Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/sewa-jeep-dan-outbound-bromo-untuk-rombongan-rombongan-gathering.webp", "cat": "bromo", "label": "Bromo", "cap": "Sewa Jeep dan Outbound Bromo untuk Rombongan", "alt": "Sewa Jeep dan Outbound Bromo untuk Rombongan — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/jeep-4x4-kuning-gemilang-katun-outbound-menerjang-sungai-berlumpur.webp", "cat": "offroad", "label": "Offroad Jeep 4X4", "cap": "Jeep kuning menerjang sungai berlumpur", "alt": "Jeep 4x4 kuning Gemilang Katun Outbound menerjang sungai berlumpur bersama peserta di Kota Batu"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-dan-outbound-pantai-kondang-merak-rombongan-mengikuti-outbound.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Gathering dan Outbound Pantai Kondang Merak", "alt": "Gathering dan Outbound Pantai Kondang Merak — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/gathering-dan-adventure-bromo-rombongan-gathering-dan-outbound-bersama.webp", "cat": "bromo", "label": "Bromo", "cap": "Gathering dan Adventure Bromo", "alt": "Gathering dan Adventure Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/paket-outbound-pantai-wedi-awu-rombongan-mengikuti-outbound-dan.webp", "cat": "pantai", "label": "Pantai Malang Selatan", "cap": "Paket Outbound Pantai Wedi Awu", "alt": "Paket Outbound Pantai Wedi Awu — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"}, {"img": (window.__BASE__||"")+"img/galeri/eksplorasi-kawah-bromo-rombongan-gathering-dan-outbound-bersama-armada.webp", "cat": "bromo", "label": "Bromo", "cap": "Eksplorasi Kawah Bromo", "alt": "Eksplorasi Kawah Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/serunya-team-building-bromo-rombongan-gathering-dan-outbound-bersama.webp", "cat": "bromo", "label": "Bromo", "cap": "Serunya Team Building Bromo", "alt": "Serunya Team Building Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/armada-jeep-bromo-rombongan-gathering-dan-outbound-bersama-armada.webp", "cat": "bromo", "label": "Bromo", "cap": "Armada Jeep Bromo", "alt": "Armada Jeep Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"}, {"img": (window.__BASE__||"")+"img/galeri/rombongan-peserta-gemilang-katun-outbound-berfoto-bersama-hardtop-merah.webp", "cat": "bromo", "label": "Bromo", "cap": "Rombongan di lautan pasir Bromo", "alt": "Rombongan peserta Gemilang Katun Outbound berfoto bersama Hardtop merah di lautan pasir Bromo dengan latar pegunungan"}];
+
+var POSTS = [
+  {cat:"Panduan Panitia", date:"24 Desember 2026", img:(window.__BASE__||"")+"img/blog/cara-memilih-paket-outbound-malang-untuk-rombongan-panduan-lengkap.webp", w:1200, h:630, alt:"Cara Memilih Paket Outbound Malang untuk Rombongan — panduan lengkap memilih program, lokasi, dan fasilitas terbaik bersama Gemilang Katun Outbound di Malang dan Batu", title:"Cara Memilih Paket Outbound Malang untuk Rombongan Perusahaan, Komunitas, dan Keluarga", sum:"Panduan lengkap memilih paket berdasarkan tujuan acara, jumlah peserta, dan kombinasi aktivitas — lengkap dengan tabel perbandingan dan FAQ."},
+  {cat:"Harga & Paket", date:"18 Desember 2026", img:(window.__BASE__||"")+"img/blog/harga-paket-outbound-malang-mulai-rp85-000-pax-hemat.webp", w:1200, h:630, alt:"Harga Paket Outbound Malang mulai Rp85.000/pax — hemat, seru, dan fasilitas lengkap untuk rombongan dan perusahaan bersama Gemilang Katun Outbound", title:"Apa Saja yang Memengaruhi Harga Paket Outbound Malang untuk Rombongan?", sum:"Harga resmi mulai Rp85.000/pax, minimum 20 peserta — serta lima faktor yang memengaruhi nilai akhir untuk rombongan Anda."},
+  {cat:"Outbound Perusahaan", date:"11 Desember 2026", img:(window.__BASE__||"")+"img/blog/outbound-team-building-malang-untuk-gathering-perusahaan-program-sinergi.webp", w:1200, h:630, alt:"Outbound Team Building Malang untuk Gathering Perusahaan — program sinergi, motivasi, dan kekompakan karyawan di alam terbuka bersama Gemilang Katun Outbound", title:"Outbound dan Team Building Malang untuk Gathering Perusahaan: Cara Menyusun Rundown-nya", sum:"Beda fun games dan team building, alur rundown satu hari, peran fasilitator, dan checklist panitia gathering perusahaan."},
+  {cat:"Perbandingan Paket", date:"4 Desember 2026", img:(window.__BASE__||"")+"img/blog/outbound-malang-rafting-atau-paintball-paket-kombinasi-petualangan-seru.webp", w:1200, h:630, alt:"Outbound Malang + Rafting atau Paintball? Paket Kombinasi — petualangan seru, uji adrenalin, dan kerja sama tim dalam satu paket bersama Gemilang Katun Outbound", title:"Outbound + Rafting atau Paintball? Memilih Paket Kombinasi Satu Hari di Malang", sum:"Rafting 12 km vs paintball 50 peluru: bandingkan karakter, kebutuhan waktu, dan rombongan yang paling cocok untuk masing-masing."},
+  {cat:"Tips Persiapan", date:"27 November 2026", img:(window.__BASE__||"")+"img/blog/persiapan-ikut-outbound-malang-pakaian-amp-perlengkapan-tips-memilih.webp", w:1200, h:630, alt:"Persiapan Ikut Outbound Malang: Pakaian & Perlengkapan — tips memilih pakaian, sepatu, dan barang bawaan agar peserta nyaman bersama Gemilang Katun Outbound", title:"Persiapan Ikut Outbound Malang: Pakaian, Perlengkapan, dan Hal yang Perlu Dikonfirmasi", sum:"Checklist pakaian dan perlengkapan peserta, briefing keselamatan, dokumentasi, dan hal yang wajib dikonfirmasi panitia ke admin."},
+  {cat:"Panduan Wisata", date:"20 November 2026", img:(window.__BASE__||"")+"img/blog/outbound-malang-atau-bromo-sunrise-untuk-rombongan-perbandingan-kegiatan.webp", w:1200, h:630, alt:"Outbound Malang atau Bromo Sunrise untuk Rombongan? — perbandingan kegiatan, budget, dan pengalaman untuk rombongan bersama Gemilang Katun Outbound", title:"Outbound Malang atau Bromo Sunrise: Mana yang Cocok untuk Rombongan Anda?", sum:"Panorama dini hari dengan Hardtop vs outbound rombongan siang hari di Batu — bandingkan pengalaman, waktu, dan karakter perjalanannya."}
+];
+
+function pageHref(slug){ return slug.indexOf("paket-")===0 ? "paket/" + slug.replace(/^paket-/,"") + ".html" : slug + ".html"; }
+function svcHTML(s, i){
+  var chips = (s.locs||[]).concat(s.chips).map(function(c){ return "<li>" + c + "</li>"; }).join("");
+  return '<div class="svc"><div class="num">' + ("0"+(i+1)).slice(-2) + '</div>' +
+    '<div><div class="tag">' + s.tag + '</div><h3><a href="' + pageHref(s.slug) + '" data-page="' + s.slug + '" aria-label="Detail Paket: ' + s.name + '">' + s.name + '</a></h3></div>' +
+    '<div class="svc-desc"><p>' + s.desc + '</p><div class="price-tag">' + s.price + ' <span>· minimum 20 peserta</span></div><ul>' + chips + '</ul></div>' +
+    '<div class="svc-actions">' +
+    '<a class="btn btn-primary btn-sm" href="' + pageHref(s.slug) + '" data-page="' + s.slug + '" aria-label="Detail Paket: ' + s.name + '">Detail Paket</a>' +
+    '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + waPaket(s.name, s.locs) + '" aria-label="Tanya paket ' + s.name + ' via WhatsApp">Tanya Paket Ini</a>' +
+    '</div></div>';
+}
+var OFFICIAL = [{"name": "Outbound Perusahaan / Corporate Outbound", "desc": "Corporate outbound Malang dengan team building terstruktur, fasilitator, dan sesi refleksi untuk tujuan pembinaan perusahaan.", "slug": "paket-outbound-team-building", "locs": [], "price": "Mulai Rp85.000/pax"}, {"name": "Employee Gathering", "desc": "Gathering karyawan yang mencairkan sekat antar-divisi lewat fun games dan aktivitas rombongan. Dapat dikombinasikan dengan Offroad Jeep 4x4, paintball, maupun rafting.", "slug": "paket-employee-gathering", "locs": [], "price": "Mulai Rp85.000/pax"}, {"name": "Family Gathering", "desc": "Kumpul keluarga besar ramah lintas usia dengan permainan keluarga. Dapat dikombinasikan dengan Offroad Jeep 4x4, paintball, maupun rafting sesuai kondisi peserta.", "slug": "paket-family-gathering", "locs": [], "price": "Mulai Rp85.000/pax"}, {"name": "Gathering Perusahaan", "desc": "Gathering perusahaan yang menyeimbangkan keakraban, aktivitas rombongan, dan tujuan acara. Dapat dikombinasikan dengan Offroad Jeep 4x4, paintball, maupun rafting.", "slug": "paket-outbound-team-building", "locs": [], "price": "Mulai Rp85.000/pax"}, {"name": "Sekolah dan Komunitas", "desc": "Outbound sekolah, kampus, karang taruna, alumni, dan komunitas sesuai tujuan pembinaan.", "slug": "paket-outbound-sekolah-komunitas", "locs": [], "price": "Mulai Rp85.000/pax"}, {"name": "Paintball", "desc": "Paintball beregu 50 peluru per peserta di empat lokasi wisata alam Batu. Bisa dipesan tersendiri atau dijadikan paket kombo/gabungan dengan offroad, outbound, team building, maupun gathering.", "slug": "paket-paintball-50-peluru", "locs": ["Coban Talun", "Coban Putri", "Coban Rais", "Coban Rondo"], "price": "Mulai Rp150.000/pax"}, {"name": "War Game (Air Soft Gun)", "desc": "War game airsoft gun untuk rombongan perusahaan, komunitas, dan sekolah — strategi beregu dengan briefing keselamatan. Pilihan lokasi dikonfirmasi admin saat reservasi.", "slug": "paket-war-game-airsoft-gun", "locs": [], "price": "Mulai Rp100.000/pax"}, {"name": "Rafting", "desc": "Rafting 12 km khusus Sungai Brantas, Kota Batu. Bisa dipesan tersendiri atau dijadikan paket kombo/gabungan dengan offroad, outbound, team building, maupun gathering.", "slug": "paket-rafting-12-km", "locs": ["Sungai Brantas, Kota Batu"], "price": "Rp225.000/pax"}, {"name": "Offroad", "desc": "Offroad Jeep 4x4 dengan driver berpengalaman di tiga lokasi resmi Batu. Bisa dipesan tersendiri atau dijadikan paket kombo/gabungan dengan paintball, rafting, outbound, team building, maupun gathering.", "slug": "paket-offroad-jeep-4x4", "locs": ["Coban Talun", "Bukit Jengkoang", "Coban Rondo"], "price": "Mulai Rp200.000/pax"}, {"name": "Camping dan Glamping", "desc": "Menginap di alam pegunungan Batu, bisa dirangkai outbound dan gathering rombongan.", "slug": "paket-camping-glamping", "locs": ["Coban Rondo", "Coban Putri", "Payung Pinus"], "price": "Harga hubungi admin"}, {"name": "Outbound Pantai Malang Selatan", "desc": "Permainan tim dan outbound rombongan yang bisa dipesan tersendiri di lima pantai pesisir selatan Malang.", "slug": "paket-outbound-pantai-malang-selatan", "locs": ["Kondangmerak", "Wedi Awu", "Goa Cina", "Ngliyep", "Teluk Asmara"], "price": "Mulai Rp115.000/pax"}];
+
+var PKG_NAME = {"paket-outbound-team-building": "Outbound Perusahaan / Corporate Outbound", "paket-employee-gathering": "Employee Gathering Malang", "paket-family-gathering": "Family Gathering Malang", "paket-outbound-gathering-menginap-2d1n": "Paket Outbound Gathering Menginap 2D1N", "paket-outbound-sekolah-komunitas": "Outbound Sekolah dan Komunitas", "paket-paintball-50-peluru": "Paintball 50 Peluru", "paket-war-game-airsoft-gun": "War Game (Air Soft Gun)", "paket-rafting-12-km": "Rafting Sungai Brantas 12 km", "paket-offroad-jeep-4x4": "Offroad Jeep 4x4", "paket-camping-glamping": "Camping dan Glamping Batu Malang", "paket-outbound-pantai-malang-selatan": "Outbound Pantai Malang Selatan", "paket-outbound-fun-games": "Outbound Fun Games", "paket-outbound-lengkap": "Outbound Lengkap", "paket-atv-adventure": "ATV Adventure", "paket-bromo-sunrise": "Paket Wisata Bromo (Sunrise Hardtop)", "paket-custom-sekolah-kampus-eo": "Paket Custom Sekolah / Kampus / EO", "paket-outbound-mojokerto": "Paket Outbound Mojokerto"};
+function officialHTML(o, i){
+  var locs = o.locs.length ? '<ul class="loc-chips">' + o.locs.map(function(c){ return "<li>" + c + "</li>"; }).join("") + "</ul>" : "";
+  return '<div class="official-card"><div class="num">' + ("0"+(i+1)).slice(-2) + '</div>' +
+    '<h3><a href="' + pageHref(o.slug) + '" data-page="' + o.slug + '" aria-label="Detail Paket: ' + (PKG_NAME[o.slug] || o.name) + '">' + o.name + '</a></h3><p>' + o.desc + '</p>' + locs + '<div class="price-tag">' + o.price + ' <span>· minimum 20 peserta</span></div>' +
+    '<div class="lp-card-actions"><a class="btn btn-primary btn-sm" href="' + pageHref(o.slug) + '" data-page="' + o.slug + '" aria-label="Detail Paket: ' + (PKG_NAME[o.slug] || o.name) + '">Detail Paket</a>' +
+    '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + waPaket(o.name, o.locs) + '" aria-label="Tanya paket ' + o.name + ' via WhatsApp">Tanya Paket Ini</a></div></div>';
+}
+["homeOfficial","layananOfficial","tentangOfficial"].forEach(function(id){
+  var el=document.getElementById(id); if(el && !el.children.length) el.innerHTML = OFFICIAL.map(officialHTML).join("");
+});
+function pkgCardHTML(s){
+  var locs = (s.locs||[]).length ? '<ul class="loc-chips">' + s.locs.map(function(c){ return "<li>" + c + "</li>"; }).join("") + "</ul>" : "";
+  return '<div class="card"><img src="' + s.img + '" alt="' + s.alt + '" width="1080" height="720" loading="lazy" decoding="async" />' +
+    '<div class="card-body"><span class="meta"><span class="cat">' + s.tag + '</span></span>' +
+    '<h3><a href="' + pageHref(s.slug) + '" data-page="' + s.slug + '" aria-label="Detail Paket: ' + s.name + '">' + s.name + '</a></h3><p>' + s.desc + '</p>' + locs + '<div class="price-tag">' + s.price + ' <span>· minimum 20 peserta</span></div>' +
+    '<div class="lp-card-actions"><a class="btn btn-primary btn-sm" href="' + pageHref(s.slug) + '" data-page="' + s.slug + '" aria-label="Detail Paket: ' + s.name + '">Detail Paket</a>' +
+    '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + waPaket(s.name, s.locs) + '" aria-label="Tanya paket ' + s.name + ' via WhatsApp">Tanya Paket Ini</a></div></div></div>';
+}
+var tentangSvc=document.getElementById("tentangSvc"); if(tentangSvc && !tentangSvc.children.length) tentangSvc.innerHTML = SERVICES.map(pkgCardHTML).join("");
+var homeSvcEl=document.getElementById("homeSvc"); if(homeSvcEl && !homeSvcEl.children.length) homeSvcEl.innerHTML = SERVICES.map(svcHTML).join("");
+var allSvcEl=document.getElementById("allSvc"); if(allSvcEl && !allSvcEl.children.length) allSvcEl.innerHTML = SERVICES.map(svcHTML).join("");
+
+var homeFaqEl=document.getElementById("homeFaq"); if(homeFaqEl && !homeFaqEl.children.length) homeFaqEl.innerHTML = FAQS.map(function(f){
+  return '<div class="acc-item"><button class="acc-btn" aria-expanded="false"><span>' + f.q + '</span><span class="plus">+</span></button><div class="acc-body">' + f.a + '</div></div>';
+}).join("");
+document.querySelectorAll(".acc-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var item = btn.parentElement, wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".acc-item").forEach(function(i){ i.classList.remove("open"); i.querySelector(".acc-btn").setAttribute("aria-expanded","false"); });
+    if(!wasOpen){ item.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  });
+});
+
+/* showcase */
+var showIdx = 0;
+function setShow(i){
+  showIdx = (i + SHOWCASE.length) % SHOWCASE.length;
+  var s = SHOWCASE[showIdx];
+  var img = document.getElementById("showImg");
+  img.src = s.img; img.alt = s.alt;
+  document.getElementById("showCap").innerHTML = s.cap;
+  document.querySelectorAll("[data-show]").forEach(function(t, j){ t.classList.toggle("active", j === showIdx); t.setAttribute("aria-selected", j === showIdx ? "true" : "false"); });
+}
+document.querySelectorAll("[data-show]").forEach(function(t){
+  t.addEventListener("click", function(){ setShow(parseInt(t.getAttribute("data-show"), 10)); });
+});
+document.getElementById("showPrev").addEventListener("click", function(){ setShow(showIdx - 1); });
+document.getElementById("showNext").addEventListener("click", function(){ setShow(showIdx + 1); });
+
+/* gallery */
+var galGrid = document.getElementById("galGrid");
+function renderGal(filter){
+  galGrid.innerHTML = GALLERY.filter(function(g){ return filter === "semua" || g.cat === filter; }).map(function(g){
+    return '<button class="gal-item" data-full="' + g.img + '" data-cap="' + g.cap + '" data-alt="' + g.alt + '" aria-label="Perbesar foto: ' + g.cap + '"><img src="' + g.img + '" alt="' + g.alt + '" width="1080" height="720" loading="lazy" decoding="async" /><span class="gal-cap"><span>' + g.label + '</span>' + g.cap + '</span></button>';
+  }).join("");
+  galGrid.querySelectorAll(".gal-item").forEach(function(item){
+    item.addEventListener("click", function(){
+      var lb = document.getElementById("lightbox");
+      var img = document.getElementById("lbImg");
+      img.src = item.getAttribute("data-full");
+      img.alt = item.getAttribute("data-alt");
+      document.getElementById("lbCap").textContent = item.getAttribute("data-cap") + " — Gemilang Katun Outbound, Kota Batu";
+      lb.classList.add("open");
+    });
+  });
+}
+if(galGrid && !galGrid.children.length) renderGal("semua");
+document.querySelectorAll("#galTabs .tab").forEach(function(t){
+  t.addEventListener("click", function(){
+    document.querySelectorAll("#galTabs .tab").forEach(function(x){ x.classList.remove("active"); });
+    t.classList.add("active");
+    renderGal(t.getAttribute("data-filter"));
+  });
+});
+/* galeri mini landing page paket: klik untuk memperbesar */
+document.querySelectorAll(".lp-gal-wrap .gal-item").forEach(function(item){
+  item.addEventListener("click", function(){
+    var lb = document.getElementById("lightbox");
+    var img = document.getElementById("lbImg");
+    img.src = item.getAttribute("data-full");
+    img.alt = item.getAttribute("data-alt");
+    document.getElementById("lbCap").textContent = item.getAttribute("data-cap") + " — Gemilang Katun Outbound, Kota Batu";
+    lb.classList.add("open");
+  });
+});
+var lightbox = document.getElementById("lightbox");
+document.getElementById("lbClose").addEventListener("click", function(){ lightbox.classList.remove("open"); });
+lightbox.addEventListener("click", function(e){ if(e.target === lightbox) lightbox.classList.remove("open"); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") lightbox.classList.remove("open"); });
+
+/* blog */
+var POST_HREF = ["artikel/cara-memilih-paket-outbound-malang.html","artikel/faktor-harga-paket-outbound-malang.html","artikel/outbound-team-building-malang-gathering-perusahaan.html","artikel/outbound-rafting-atau-paintball-malang.html","artikel/persiapan-ikut-outbound-malang.html","artikel/outbound-malang-atau-bromo-sunrise.html"];
+function cardHTML(p, i){
+  return '<a class="card" href="' + POST_HREF[i] + '" data-open-article="' + i + '" aria-label="Baca artikel: ' + p.title + '"><img src="' + p.img + '" alt="' + p.alt + '" width="' + (p.w || 1080) + '" height="' + (p.h || 720) + '" loading="lazy" decoding="async" />' +
+    '<span class="card-body"><span class="meta"><span class="cat">' + p.cat + '</span><span>' + p.date + '</span></span>' +
+    '<h3>' + p.title + '</h3><p>' + p.sum + '</p><span class="more">Baca Selengkapnya →</span></span></a>';
+}
+var blogGridEl=document.getElementById("blogGrid"); if(blogGridEl && !blogGridEl.children.length) blogGridEl.innerHTML = POSTS.map(cardHTML).join("");
+document.querySelectorAll(".related-grid").forEach(function(grid){
+  var cur = parseInt(grid.getAttribute("data-current"), 10);
+  var picks = [1,2,3].map(function(k){ return (cur + k) % POSTS.length; });
+  if(!grid.children.length) grid.innerHTML = picks.map(function(i){ return cardHTML(POSTS[i], i); }).join("");
+});
+
+/* ===== halaman artikel: TOC buka-tutup, FAQ akordeon, salin tautan ===== */
+function setToc(toc, open){
+  toc.classList.toggle("open", open);
+  var head = toc.querySelector(".toc-head");
+  if(head) head.setAttribute("aria-expanded", open ? "true" : "false");
+}
+document.querySelectorAll(".toc-head").forEach(function(head){
+  head.addEventListener("click", function(){
+    var toc = head.closest(".toc");
+    setToc(toc, !toc.classList.contains("open"));
+  });
+});
+document.querySelectorAll(".qa-q").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var item = btn.parentElement;
+    var qa = item.parentElement;
+    var wasOpen = item.classList.contains("open");
+    qa.querySelectorAll(".qa-item").forEach(function(i){
+      i.classList.remove("open");
+      i.querySelector(".qa-q").setAttribute("aria-expanded", "false");
+      i.querySelector(".qa-a").hidden = true;
+    });
+    if(!wasOpen){
+      item.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+      item.querySelector(".qa-a").hidden = false;
+    }
+  });
+});
+
+
+
+/* salin tautan canonical artikel (Copy Link) */
+document.querySelectorAll(".copy-link-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var url = btn.getAttribute("data-copy-url");
+    var label = btn.querySelector(".copy-link-text");
+    function done(){
+      btn.classList.add("copied");
+      if(label) label.textContent = "Tautan tersalin";
+      setTimeout(function(){
+        btn.classList.remove("copied");
+        if(label) label.textContent = "Copy Link";
+      }, 2200);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    }else{
+      fallback();
+    }
+  });
+});
+
+/* router */
+var META = {
+  beranda:{t:"Paket Outbound Malang untuk Rombongan — Gemilang Katun Outbound", d:"Paket Outbound Malang & Batu oleh Gemilang Katun Outbound untuk perusahaan, komunitas, sekolah, dan keluarga. Harga mulai Rp85.000/pax untuk minimum 20 peserta, dan opsinya dapat disusun mengikuti anggaran rombongan Anda. WA 0822-1122-1909 (Alinda)."},
+  tentang:{t:"Tentang Gemilang Katun Outbound — Provider Paket Outbound Malang", d:"Profil Gemilang Katun Outbound, Vendor Outbound Batu Malang: 11 layanan resmi, 17 pilihan paket, 180+ event sukses, dan FAQ. Reservasi WA 0822-1122-1909 (Alinda)."},
+  layanan:{t:"Paket Outbound Malang Mulai Rp85.000/pax — Gemilang Katun Outbound", d:"Harga Paket Outbound Malang mulai Rp85.000/pax untuk minimum 20 peserta. Nilai akhir disesuaikan dengan pilihan aktivitas dan fasilitas, dan opsinya dapat disusun mengikuti anggaran rombongan Anda. Tabel harga resmi, simulasi 20/50/100 peserta, 11 layanan resmi."},
+  galeri:{t:"Galeri Paket Outbound Malang & Batu — Gemilang Katun Outbound", d:"Galeri Paket Outbound Malang bersama Gemilang Katun Outbound: outbound, gathering, rafting Sungai Brantas, paintball, camping dan glamping, pantai Malang Selatan, Bromo, offroad, dan ATV di Batu dan Malang."},
+  blog:{t:"Blog Paket Outbound Malang — Panduan Panitia Rombongan", d:"Panduan memilih Paket Outbound Malang, harga resmi, rundown gathering perusahaan, dan persiapan rombongan dari Tim Gemilang Katun Outbound."},
+  artikel:{t:"Cara Memilih Paket Outbound Malang untuk Rombongan", d:"Panduan memilih Paket Outbound Malang untuk perusahaan, komunitas, dan keluarga: perbandingan paket, rekomendasi, minimum 20 peserta, harga mulai Rp85.000/pax, FAQ."},
+  "artikel-2":{t:"Harga Paket Outbound Malang Mulai Rp85.000/pax", d:"Harga resmi Paket Outbound Malang: outbound mulai Rp85.000/pax, war game Rp100.000, outbound pantai Rp115.000, paintball Rp150.000, offroad Rp200.000, rafting Rp225.000, gathering menginap 2D1N Rp325.000, Paket Wisata Bromo Rp350.000 per pax. Minimum 20 peserta."},
+  "artikel-3":{t:"Outbound Team Building Malang untuk Gathering Perusahaan", d:"Cara menyusun rundown gathering perusahaan dengan Paket Outbound Malang: fun games vs team building, alur acara, fasilitator, dan checklist panitia."},
+  "artikel-4":{t:"Outbound Malang + Rafting atau Paintball? Paket Kombinasi", d:"Perbandingan Paket Outbound Malang kombinasi rafting 12 km vs paintball 50 peluru: karakter, durasi, dan rombongan yang paling cocok."},
+  "artikel-5":{t:"Persiapan Ikut Outbound Malang: Pakaian & Perlengkapan", d:"Checklist persiapan peserta dan panitia Paket Outbound Malang: pakaian siap kotor, pakaian ganti, briefing keselamatan, dan konfirmasi ke admin."},
+  "artikel-6":{t:"Outbound Malang atau Bromo Sunrise untuk Rombongan?", d:"Perbandingan Paket Outbound Malang di Batu dan Bromo sunrise dengan Hardtop untuk rombongan: pengalaman, waktu, dan cara menggabungkannya."},
+  "paket-outbound-team-building":{t:"Corporate Outbound & Gathering Perusahaan Malang", d:"Paket Outbound Malang corporate outbound dan gathering perusahaan: team building, fasilitator, sesi refleksi, opsi offroad. Mulai Rp85.000/pax, minimum 20 peserta."},
+  "paket-outbound-fun-games":{t:"Paket Outbound Fun Games Malang untuk Gathering", d:"Paket Outbound Malang fun games untuk gathering perusahaan, reuni, dan komunitas: fasilitator, briefing keselamatan, opsi offroad. Mulai Rp85.000/pax, minimum 20 peserta."},
+  "paket-outbound-lengkap":{t:"Paket Outbound Lengkap Malang untuk Rombongan Besar", d:"Paket Outbound Malang lengkap satu hari: fun games, team building, aktivitas luar ruang, opsi offroad Jeep 4x4. Mulai Rp85.000/pax, minimum 20 peserta."},
+  "paket-offroad-jeep-4x4":{t:"Offroad Coban Talun, Bukit Jengkoang, Coban Rondo — Malang", d:"Paket Outbound Malang offroad Jeep 4x4 di Coban Talun, Bukit Jengkoang, atau Coban Rondo. Driver berpengalaman, mulai Rp200.000/pax, minimum 20 peserta."},
+  "paket-rafting-12-km":{t:"Rafting Sungai Brantas Kota Batu 12 km — Paket Outbound Malang", d:"Paket Outbound Malang rafting khusus Sungai Brantas Kota Batu 12 km, bisa digabung outbound atau offroad. Rp225.000/pax, minimum 20 peserta."},
+  "paket-paintball-50-peluru":{t:"Paintball Coban Talun, Coban Putri, Coban Rais, Coban Rondo", d:"Paket Outbound Malang paintball 50 peluru beregu di Coban Talun, Coban Putri, Coban Rais, atau Coban Rondo. Mulai Rp150.000/pax, minimum 20 peserta."},
+  "paket-atv-adventure":{t:"Paket ATV Adventure Malang & Batu untuk Rombongan", d:"Paket Outbound Malang dengan ATV adventure: mengemudi sendiri di jalur khusus didampingi instruktur. Harga hubungi admin, minimum 20 peserta."},
+  "paket-bromo-sunrise":{t:"Paket Wisata Bromo Mulai Rp350.000/pax — Sunrise Hardtop", d:"Paket Wisata Bromo mulai Rp350.000/pax minimum 20 peserta, berangkat dini hari dengan Hardtop. Tersedia juga Paket Outbound Gathering dan Team Building di Bromo, harga via Admin."},
+  "paket-custom-sekolah-kampus-eo":{t:"Paket Outbound Malang Custom Sekolah, Kampus & EO", d:"Paket Outbound Malang custom untuk sekolah, kampus, dan event organizer sesuai jumlah peserta dan agenda. Mulai Rp85.000/pax, minimum 20 peserta."},
+  "paket-employee-gathering":{t:"Employee Gathering Malang untuk Karyawan", d:"Paket Outbound Malang employee gathering: fun games, team building ringan, opsi offroad, paintball, rafting Brantas. Mulai Rp85.000/pax, minimum 20 peserta."},
+  "paket-family-gathering":{t:"Family Gathering Malang untuk Keluarga Besar", d:"Paket Outbound Malang family gathering ramah lintas usia: permainan keluarga, opsi offroad, camping, pantai selatan. Mulai Rp85.000/pax, minimum 20 peserta."},
+  "paket-outbound-gathering-menginap-2d1n":{t:"Paket Outbound Gathering Menginap 2D1N Malang & Batu", d:"Paket Outbound Gathering Menginap 2D1N (2 hari 1 malam) di Malang dan Batu untuk rombongan. Mulai Rp325.000/pax, minimum 20 peserta; penginapan dan fasilitas disesuaikan kebutuhan serta anggaran."},
+  "paket-outbound-sekolah-komunitas":{t:"Outbound Sekolah dan Komunitas Malang", d:"Paket Outbound Malang untuk sekolah, kampus, karang taruna, alumni, dan komunitas. Mulai Rp85.000/pax, minimum 20 peserta. WA 0822-1122-1909 (Alinda)."},
+  "paket-camping-glamping":{t:"Camping dan Glamping Batu Malang: Coban Rondo, Payung Pinus", d:"Paket Outbound Malang camping dan glamping di Coban Rondo, Coban Putri, dan Payung Pinus. Harga hubungi admin, minimum 20 peserta."},
+  "paket-outbound-pantai-malang-selatan":{t:"Outbound Pantai Malang Selatan: Kondangmerak–Teluk Asmara", d:"Paket Outbound Malang di pantai Malang Selatan: Kondangmerak, Wedi Awu, Goa Cina, Ngliyep, Teluk Asmara. Mulai Rp115.000/pax, minimum 20 peserta."},
+  "paket-war-game-airsoft-gun":{t:"War Game Airsoft Malang (Air Soft Gun) untuk Rombongan", d:"War game airsoft Malang dari Gemilang Katun Outbound: strategi beregu, briefing keselamatan, mulai Rp100.000/pax, minimum 20 peserta."},
+  "paket-outbound-mojokerto":{t:"Paket Outbound Mojokerto di Trawas & Pacet — Gemilang Katun", d:"Paket Outbound Mojokerto di Trawas dan Pacet untuk rombongan perusahaan dari Surabaya, Gresik, dan Sidoarjo. Pilihan wilayah tambahan dari Gemilang Katun Outbound, kawasan utama Malang dan Batu. Mulai Rp85.000/pax, minimum 20 peserta."},
+  kontak:{t:"Kontak & Reservasi Paket Outbound Malang — Gemilang Katun", d:"Booking Paket Outbound Malang via WA 0822-1122-1909 (Alinda), Gemilang Katun Outbound. Area Batu, Malang, Pantai Malang Selatan, Bromo. Minimum 20 peserta."}
+};
+var PAGES = Object.keys(META);
+var currentPage = "beranda";
+function showPage(name, opts){
+  if(PAGES.indexOf(name) === -1) name = "beranda";
+  currentPage = name;
+  document.documentElement.setAttribute("data-page", name);
+  PAGES.forEach(function(p){
+    var el = document.getElementById("page-" + p);
+    if(el) el.classList.toggle("active", p === name);
+  });
+  var navName = name.indexOf("artikel") === 0 ? "blog" : (name.indexOf("paket-") === 0 ? "layanan" : name);
+  var heroImg = document.querySelector("#page-" + name + " .lp-hero-photo img, #page-" + name + " .hero-photo img, #page-" + name + " .art-hero img");
+  if(heroImg){ heroImg.setAttribute("fetchpriority", "high"); heroImg.removeAttribute("loading"); }
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("data-nav") === navName);
+  });
+  document.title = META[name].t;
+  var md = document.getElementById("metaDesc");
+  if(md) md.setAttribute("content", META[name].d);
+  var CANON = {
+    beranda:"https://paketoutboundmalang.biz.id/", tentang:"https://paketoutboundmalang.biz.id/tentang",
+    layanan:"https://paketoutboundmalang.biz.id/layanan", galeri:"https://paketoutboundmalang.biz.id/galeri",
+    blog:"https://paketoutboundmalang.biz.id/blog", kontak:"https://paketoutboundmalang.biz.id/kontak",
+    artikel:"https://paketoutboundmalang.biz.id/artikel/cara-memilih-paket-outbound-malang",
+    "artikel-2":"https://paketoutboundmalang.biz.id/artikel/faktor-harga-paket-outbound-malang",
+    "artikel-3":"https://paketoutboundmalang.biz.id/artikel/outbound-team-building-malang-gathering-perusahaan",
+    "artikel-4":"https://paketoutboundmalang.biz.id/artikel/outbound-rafting-atau-paintball-malang",
+    "artikel-5":"https://paketoutboundmalang.biz.id/artikel/persiapan-ikut-outbound-malang",
+    "artikel-6":"https://paketoutboundmalang.biz.id/artikel/outbound-malang-atau-bromo-sunrise"
+  };
+  var canonUrl = CANON[name] || ("https://paketoutboundmalang.biz.id/paket/" + name.replace(/^paket-/, ""));
+  var cl = document.getElementById("canonicalLink");
+  if(cl) cl.setAttribute("href", canonUrl);
+  var og = document.getElementById("ogUrl");
+  if(og) og.setAttribute("content", canonUrl);
+  /* SEO/AEO/GEO: title, description, Open Graph, dan Twitter Card selalu
+     mengikuti halaman aktif dengan canonical bersih tanpa .html. */
+  function setMeta(id, val){ var el = document.getElementById(id); if(el) el.setAttribute("content", val); }
+  setMeta("ogTitle", META[name].t); setMeta("ogDesc", META[name].d);
+  setMeta("twTitle", META[name].t); setMeta("twDesc", META[name].d);
+  setMeta("ogType", name.indexOf("artikel") === 0 ? "article" : "website");
+  var OGIMG = {"beranda": [(window.__BASE__||"")+"img/blog/seru-dan-kompak-outbound-batu-dengan-permainan-bola-raksasa.webp", "Seru dan Kompak Outbound Batu dengan permainan bola raksasa — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"], "tentang": [(window.__BASE__||"")+"img/blog/corporate-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "Corporate Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"], "layanan": [(window.__BASE__||"")+"img/blog/paket-outbound-batu-malang-rombongan-mengikuti-outbound-dan-fun.webp", "Paket Outbound Batu Malang — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"], "galeri": [(window.__BASE__||"")+"img/blog/paket-outbound-gathering-menginap-2d1n-rombongan-mengikuti-gathering-dan.webp", "Gathering dan Team Building Batu Malang — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"], "blog": [(window.__BASE__||"")+"img/blog/seru-dan-kompak-outbound-batu-rombongan-mengikuti-outbound-dan.webp", "Seru dan Kompak Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"], "kontak": [(window.__BASE__||"")+"img/blog/logo-gemilang-katun-outbound-vendor-outbound-batu-malang.webp", "Logo Gemilang Katun Outbound — Vendor Outbound Batu Malang, provider Paket Outbound Malang"], "artikel": [(window.__BASE__||"")+"img/blog/cara-memilih-paket-outbound-malang-untuk-rombongan-panduan-lengkap.webp", "Cara Memilih Paket Outbound Malang untuk Rombongan — panduan lengkap memilih program, lokasi, dan fasilitas terbaik bersama Gemilang Katun Outbound di Malang dan Batu", [1200, 630]], "artikel-2": [(window.__BASE__||"")+"img/blog/harga-paket-outbound-malang-mulai-rp85-000-pax-hemat.webp", "Harga Paket Outbound Malang mulai Rp85.000/pax — hemat, seru, dan fasilitas lengkap untuk rombongan dan perusahaan bersama Gemilang Katun Outbound", [1200, 630]], "artikel-3": [(window.__BASE__||"")+"img/blog/outbound-team-building-malang-untuk-gathering-perusahaan-program-sinergi.webp", "Outbound Team Building Malang untuk Gathering Perusahaan — program sinergi, motivasi, dan kekompakan karyawan di alam terbuka bersama Gemilang Katun Outbound", [1200, 630]], "artikel-4": [(window.__BASE__||"")+"img/blog/outbound-malang-rafting-atau-paintball-paket-kombinasi-petualangan-seru.webp", "Outbound Malang + Rafting atau Paintball? Paket Kombinasi — petualangan seru, uji adrenalin, dan kerja sama tim dalam satu paket bersama Gemilang Katun Outbound", [1200, 630]], "artikel-5": [(window.__BASE__||"")+"img/blog/persiapan-ikut-outbound-malang-pakaian-amp-perlengkapan-tips-memilih.webp", "Persiapan Ikut Outbound Malang: Pakaian & Perlengkapan — tips memilih pakaian, sepatu, dan barang bawaan agar peserta nyaman bersama Gemilang Katun Outbound", [1200, 630]], "artikel-6": [(window.__BASE__||"")+"img/blog/outbound-malang-atau-bromo-sunrise-untuk-rombongan-perbandingan-kegiatan.webp", "Outbound Malang atau Bromo Sunrise untuk Rombongan? — perbandingan kegiatan, budget, dan pengalaman untuk rombongan bersama Gemilang Katun Outbound", [1200, 630]], "paket-outbound-team-building": [(window.__BASE__||"")+"img/blog/corporate-team-building-batu-rombongan-mengikuti-team-building-terstruktur.webp", "Corporate Team Building Batu — rombongan mengikuti team building terstruktur bersama Gemilang Katun Outbound di Batu Malang"], "paket-employee-gathering": [(window.__BASE__||"")+"img/blog/corporate-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "Corporate Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"], "paket-family-gathering": [(window.__BASE__||"")+"img/blog/paket-outbound-dan-gathering-batu-rombongan-perusahaan-dan-komunitas.webp", "Paket Outbound dan Gathering Batu — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"], "paket-outbound-gathering-menginap-2d1n": [(window.__BASE__||"")+"img/blog/paket-outbound-gathering-menginap-2d1n-rombongan-mengikuti-gathering-dan.webp", "Paket Outbound Gathering Menginap 2D1N — rombongan mengikuti gathering dan team building bersama Gemilang Katun Outbound di Batu Malang"], "paket-outbound-sekolah-komunitas": [(window.__BASE__||"")+"img/blog/paket-outbound-dan-team-building-batu-rombongan-mengikuti-outbound.webp", "Paket Outbound dan Team Building Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"], "paket-paintball-50-peluru": [(window.__BASE__||"")+"img/blog/paket-paintball-batu-peserta-bermain-paintball-dan-war-game.webp", "Paket Paintball Batu — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"], "paket-war-game-airsoft-gun": [(window.__BASE__||"")+"img/blog/war-game-malang-peserta-bermain-paintball-dan-war-game.webp", "War Game Malang — peserta bermain paintball dan war game beregu di arena hutan pinus Batu Malang bersama Gemilang Katun Outbound"], "paket-rafting-12-km": [(window.__BASE__||"")+"img/blog/arung-jeram-seru-sungai-brantas-batu-malang-rombongan-rafting.webp", "Arung Jeram Seru Sungai Brantas Batu Malang — rombongan rafting arung jeram Sungai Brantas Kota Batu bersama pemandu Gemilang Katun Outbound"], "paket-offroad-jeep-4x4": [(window.__BASE__||"")+"img/blog/fun-offroad-batu-malang-armada-jeep-4x4-gemilang-katun.webp", "Fun Offroad Batu Malang — armada Jeep 4x4 Gemilang Katun Outbound menjelajah jalur offroad Coban Talun, Coban Rondo, dan Bukit Jengkoang"], "paket-camping-glamping": [(window.__BASE__||"")+"img/blog/paket-camping-dan-glamping-batu-tenda-camping-dan-glamping.webp", "Paket Camping dan Glamping Batu — tenda camping dan glamping rombongan di Coban Rondo, Coban Putri, dan Payung Pinus bersama Gemilang Katun Outbound"], "paket-outbound-pantai-malang-selatan": [(window.__BASE__||"")+"img/blog/paket-outbound-pantai-malang-selatan-rombongan-mengikuti-outbound-dan.webp", "Paket Outbound Pantai Malang Selatan — rombongan mengikuti outbound dan gathering di Pantai Kondang Merak dan Wedi Awu, Malang Selatan, bersama Gemilang Katun Outbound"], "paket-outbound-fun-games": [(window.__BASE__||"")+"img/blog/seru-dan-kompak-outbound-batu-rombongan-mengikuti-outbound-dan.webp", "Seru dan Kompak Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"], "paket-outbound-lengkap": [(window.__BASE__||"")+"img/blog/paket-outbound-batu-malang-rombongan-mengikuti-outbound-dan-fun.webp", "Paket Outbound Batu Malang — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"], "paket-atv-adventure": [(window.__BASE__||"")+"img/blog/atv-adventure-batu-malang-peserta-mengendarai-atv-di-jalur.webp", "ATV Adventure Batu Malang — peserta mengendarai ATV di jalur tanah dan sungai dengan pendampingan instruktur bersama Gemilang Katun Outbound"], "paket-bromo-sunrise": [(window.__BASE__||"")+"img/blog/sewa-jeep-dan-outbound-bromo-rombongan-gathering-dan-outbound.webp", "Sewa Jeep dan Outbound Bromo — rombongan gathering dan outbound bersama armada Jeep Hardtop Gemilang Katun Outbound di kawasan Bromo"], "paket-custom-sekolah-kampus-eo": [(window.__BASE__||"")+"img/blog/paket-outbound-gathering-menginap-2d1n-rombongan-mengikuti-gathering-dan.webp", "Gathering dan Team Building Batu Malang — rombongan perusahaan dan komunitas mengikuti gathering outbound bersama Gemilang Katun Outbound di Batu Malang"], "paket-outbound-mojokerto": [(window.__BASE__||"")+"img/blog/gathering-dan-outbound-batu-rombongan-mengikuti-outbound-dan-fun.webp", "Gathering dan Outbound Batu — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"]};
+  var ogPair = OGIMG[name] || [(window.__BASE__||"")+"img/blog/seru-dan-kompak-outbound-batu-dengan-permainan-bola-raksasa.webp", "Seru dan Kompak Outbound Batu dengan permainan bola raksasa — rombongan mengikuti outbound dan fun games bersama fasilitator Gemilang Katun Outbound di Batu Malang"];
+  var ogImgUrl = "https://paketoutboundmalang.biz.id/" + ogPair[0];
+  var ogi = document.querySelector('meta[property="og:image"]');
+  if(ogi) ogi.setAttribute("content", ogImgUrl);
+  setMeta("ogImageAlt", ogPair[1]); setMeta("twImage", ogImgUrl); setMeta("twImageAlt", ogPair[1]);
+  setMeta("ogImageWidth", ogPair[2] ? ogPair[2][0] : ""); setMeta("ogImageHeight", ogPair[2] ? ogPair[2][1] : ""); setMeta("ogImageType", ogPair[2] ? "image/webp" : "");
+  var mm = document.getElementById("mobileMenu");
+  if(mm) mm.classList.remove("open");
+  var bg = document.getElementById("burger");
+  if(bg) bg.setAttribute("aria-expanded", "false");
+  if(!opts || !opts.keepScroll){
+    try { window.scrollTo({top: 0, left: 0, behavior: "instant"}); } catch(e) { window.scrollTo(0, 0); }
+    if(document.documentElement) document.documentElement.scrollTop = 0;
+    if(document.body) document.body.scrollTop = 0;
+  }
+}
+function setHash(name){
+  /* Hash hanya pelengkap alamat. Panel live Space (iframe sandbox) bisa
+     menolak perubahan hash/history; tampilan halaman sudah berpindah lewat
+     showPage(), jadi kegagalan di sini tidak boleh menggagalkan navigasi. */
+  try { history.pushState(null, "", "#" + name); return; } catch(e) {}
+  try { history.replaceState(null, "", "#" + name); } catch(e) {}
+}
+function goTo(name){
+  showPage(name);
+  setHash(name);
+}
+function route(){
+  var hash = "";
+  try { hash = (location.hash || "").replace("#", ""); } catch(e) {}
+  showPage(window.__INITIAL_PAGE__ || ((PAGES.indexOf(hash) !== -1) ? hash : "beranda"));
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+
+/* Navigasi internal ditangani klik secara eksplisit dan langsung menampilkan
+   halaman tujuan. Jangan mengandalkan navigasi fragmen/hashchange bawaan
+   browser: di panel live Space (iframe sandbox) klik <a href="#..."> bisa
+   tidak memicu hashchange atau justru memuat ulang frame ke Beranda,
+   sehingga halaman lain tidak pernah muncul. Handler delegasi ini mencakup
+   menu utama, menu mobile, footer, breadcrumb, tombol kembali, tombol
+   Detail Paket, judul paket, paket terkait, dan artikel terkait. */
+document.addEventListener("click", function(e){
+  if(e.defaultPrevented) return;
+  if(e.button !== undefined && e.button !== 0) return;
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var t = e.target;
+  if(t && t.nodeType !== 1) t = t.parentElement;
+  if(!t || !t.closest) return;
+
+  var card = t.closest("[data-open-article]");
+  if(card){
+    e.preventDefault();
+    var idx = parseInt(card.getAttribute("data-open-article"), 10);
+    var slugs = ["cara-memilih-paket-outbound-malang","faktor-harga-paket-outbound-malang","outbound-team-building-malang-gathering-perusahaan","outbound-rafting-atau-paintball-malang","persiapan-ikut-outbound-malang","outbound-malang-atau-bromo-sunrise"];
+    window.location.href = (window.__BASE__ || "") + "artikel/" + slugs[idx] + ".html";
+    return;
+  }
+
+  var a = t.closest('a[data-page], a[href^="#"]');
+  if(!a) return;
+  var name = a.getAttribute("data-page") || (a.getAttribute("href") || "").replace("#", "");
+  if(PAGES.indexOf(name) === -1) return;
+  e.preventDefault();
+
+  var scrollId = a.getAttribute("data-scroll");
+  if(scrollId){
+    if(currentPage !== name){ showPage(name, {keepScroll: true}); setHash(name); }
+    /* TOC menutup otomatis setelah item dipilih, lalu halaman bergulir
+       ke subjudul tujuan (menunggu animasi tutup agar posisi akhir tepat). */
+    var toc = a.closest(".toc");
+    var wasOpen = toc && toc.classList.contains("open");
+    if(wasOpen) setToc(toc, false);
+    var el = document.getElementById(scrollId);
+    if(el){
+      window.setTimeout(function(){
+        try { el.scrollIntoView({behavior: "smooth", block: "start"}); }
+        catch(err) { el.scrollIntoView(); }
+      }, wasOpen ? 380 : 30);
+    }
+    return;
+  }
+  goTo(name);
+});
+var burger = document.getElementById("burger");
+var mobileSubToggle = document.getElementById("mobileSubToggle");
+var mobileHasSub = document.getElementById("mobileHasSub");
+function setMobileSub(open){
+  if(mobileHasSub) mobileHasSub.classList.toggle("open", !!open);
+  if(mobileSubToggle) mobileSubToggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+if(mobileSubToggle) mobileSubToggle.addEventListener("click", function(){
+  setMobileSub(!(mobileHasSub && mobileHasSub.classList.contains("open")));
+});
+if(burger) burger.addEventListener("click", function(){
+  var menu = document.getElementById("mobileMenu");
+  var open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+  if(open){ setMobileSub(false); menu.scrollTop = 0; }
+});
+route();
+var backToTopBtn = document.getElementById("backToTop");
+function toggleBackToTop(){
+  var y = window.scrollY || document.documentElement.scrollTop || 0;
+  backToTopBtn.classList.toggle("show", y > 400);
+}
+window.addEventListener("scroll", toggleBackToTop, {passive: true});
+toggleBackToTop();
+backToTopBtn.addEventListener("click", function(){
+  var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { window.scrollTo({top: 0, left: 0, behavior: smooth ? "smooth" : "auto"}); }
+  catch(e) { window.scrollTo(0, 0); }
+});
+
+/* contact form -> WhatsApp */
+document.getElementById("waForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nama = document.getElementById("fNama").value.trim();
+  var tanggal = document.getElementById("fTanggal").value;
+  var peserta = document.getElementById("fPeserta").value.trim();
+  var paket = document.getElementById("fPaket").value;
+  var catatan = document.getElementById("fCatatan").value.trim();
+  var tglText = "...";
+  if(tanggal){
+    var d = new Date(tanggal + "T00:00:00");
+    tglText = d.toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  var msg = "Halo Alinda, saya " + (nama || "...") + " ingin bertanya tentang Paket Outbound Malang (Gemilang Katun Outbound).\n" +
+    "Paket: " + paket + "\n" +
+    "Tanggal kegiatan: " + tglText + "\n" +
+    "Jumlah peserta: " + (peserta || "...") + " orang" +
+    (catatan ? "\nCatatan: " + catatan : "") +
+    "\nMohon info ketersediaan dan penawarannya. Terima kasih.";
+  window.open(waLink(msg), "_blank");
+});
+
+/* ===== floating logo + starfield ===== */
+/* Background scene only (nebula, glowing arc, soft shadow glow);
+   the square Gemilang Katun Outbound logo ([gambar])
+   is layered on top in the markup, floating via the .logo-float animation. */
+function logoSceneSVG(id){
+  return '<svg viewBox="0 0 560 420" fill="none" aria-hidden="true">' +
+  '<defs>' +
+  '<linearGradient id="arc' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5a623"/><stop offset=".5" stop-color="#d6336c"/><stop offset="1" stop-color="#f5a623"/></linearGradient>' +
+  '<radialGradient id="neb' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d6336c" stop-opacity=".5"/><stop offset="1" stop-color="#d6336c" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="shadow' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5a623" stop-opacity=".75"/><stop offset=".55" stop-color="#d6336c" stop-opacity=".45"/><stop offset="1" stop-color="#d6336c" stop-opacity="0"/></radialGradient>' +
+  '</defs>' +
+  '<ellipse cx="280" cy="200" rx="265" ry="180" fill="url(#neb' + id + ')"/>' +
+  '<ellipse cx="280" cy="535" rx="335" ry="152" fill="#560f1e"/>' +
+  '<ellipse cx="280" cy="535" rx="335" ry="152" fill="none" stroke="url(#arc' + id + ')" stroke-width="3.5"/>' +
+  '' +
+  '<g fill="#f2c078"><circle cx="70" cy="70" r="2.4"/><circle cx="120" cy="38" r="1.7"/><circle cx="470" cy="55" r="2.6"/><circle cx="512" cy="120" r="1.8"/><circle cx="430" cy="28" r="1.6"/><circle cx="45" cy="160" r="1.8"/><circle cx="525" cy="215" r="2.2"/></g>' +
+  '<g stroke="#fbe3c2" stroke-width="2" stroke-linecap="round"><path d="M92 118v14M85 125h14"/><path d="M488 168v12M482 174h12"/><path d="M382 66v11M376.5 71.5h11"/></g>' +
+  '<ellipse class="logo-glow" cx="280" cy="404" rx="185" ry="17" fill="url(#shadow' + id + ')"/>' +
+  '</svg>';
+}
+document.getElementById("heroLogo").insertAdjacentHTML("afterbegin", logoSceneSVG("H"));
+document.getElementById("ctaLogo").insertAdjacentHTML("afterbegin", logoSceneSVG("C"));
+
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function makeStars(container, count){
+  if(!container) return;
+  var layer = document.createElement("div");
+  layer.className = "stars";
+  layer.setAttribute("aria-hidden", "true");
+  var colors = ["#ffffff", "#ffffff", "#f2c078", "#fbbf24", "#fde68a"];
+  var html = "";
+  for(var i = 0; i < count; i++){
+    var size = (Math.random() * 2.2 + 1).toFixed(1);
+    html += '<span class="star" style="left:' + (Math.random()*100).toFixed(2) + '%;top:' + (Math.random()*100).toFixed(2) +
+      '%;width:' + size + 'px;height:' + size + 'px;background:' + colors[i % colors.length] +
+      ';animation-duration:' + (Math.random()*3 + 2).toFixed(2) + 's;animation-delay:' + (Math.random()*4).toFixed(2) + 's"></span>';
+  }
+  layer.innerHTML = html;
+  container.insertBefore(layer, container.firstChild);
+  return layer;
+}
+var smallScreen = window.innerWidth < 700;
+var heroStars = makeStars(document.querySelector(".hero"), smallScreen ? 45 : 95);
+makeStars(document.getElementById("homeCta"), smallScreen ? 30 : 60);
+document.querySelectorAll(".page-hero, .lp-hero").forEach(function(h){ makeStars(h, smallScreen ? 14 : 28); });
+document.querySelectorAll(".cta:not(#homeCta)").forEach(function(c){ makeStars(c, smallScreen ? 16 : 32); });
+
+var animToggle = document.getElementById("animToggle");
+function setAnimPaused(paused){
+  document.body.classList.toggle("anim-paused", paused);
+  animToggle.setAttribute("aria-pressed", paused ? "true" : "false");
+  animToggle.setAttribute("aria-label", paused ? "Putar animasi bintang dan logo melayang" : "Jeda animasi bintang dan logo melayang");
+  document.getElementById("animIconPause").style.display = paused ? "none" : "";
+  document.getElementById("animIconPlay").style.display = paused ? "" : "none";
+}
+animToggle.addEventListener("click", function(){ setAnimPaused(!document.body.classList.contains("anim-paused")); });
+if(reduceMotion) setAnimPaused(true);
+
+var heroEl = document.querySelector(".hero");
+if(heroEl && !reduceMotion && window.matchMedia("(pointer: fine)").matches){
+  heroEl.addEventListener("mousemove", function(e){
+    if(document.body.classList.contains("anim-paused")) return;
+    var r = heroEl.getBoundingClientRect();
+    var dx = (e.clientX - r.left) / r.width - .5;
+    var dy = (e.clientY - r.top) / r.height - .5;
+    if(heroStars) heroStars.style.transform = "translate(" + (dx * -12) + "px," + (dy * -8) + "px)";
+    var hj = document.getElementById("heroLogo");
+    if(hj) hj.style.transform = "translate(" + (dx * 10) + "px," + (dy * 7) + "px)";
+  });
+  heroEl.addEventListener("mouseleave", function(){
+    if(heroStars) heroStars.style.transform = "";
+    var hj = document.getElementById("heroLogo");
+    if(hj) hj.style.transform = "";
+  });
+}
+
+route();
+
+
+/* --- Navigasi halaman nyata (versi deploy) --- */
+document.addEventListener("click", function(e){
+  if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var t = e.target;
+  if(t && t.nodeType !== 1) t = t.parentElement;
+  if(!t || !t.closest) return;
+  var a = t.closest("a[data-page]");
+  if(!a || a.getAttribute("data-scroll")) return;
+  var href = a.getAttribute("href") || "";
+  if(href.indexOf(".html") === -1) return;
+  e.stopPropagation();
+  if((location.protocol === "http:" || location.protocol === "https:") && location.hostname !== "localhost" && location.hostname !== "127.0.0.1"){
+    e.preventDefault();
+    var clean = href.replace(/index\.html$/, "").replace(/\.html$/, "");
+    window.location.href = clean === "" ? "./" : clean;
+  }
+}, true);
