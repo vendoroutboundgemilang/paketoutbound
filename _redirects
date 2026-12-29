@@ -1,0 +1,20 @@
+# Cloudflare Pages otomatis melayani file .html tanpa ekstensi (tentang.html -> /tentang).
+# Baris berikut mengarahkan alamat folder versi sebelumnya ke alamat flat yang baru.
+/tentang/ /tentang 308
+/layanan/ /layanan 308
+/galeri/ /galeri 308
+/blog/ /blog 308
+/kontak/ /kontak 308
+/paket /layanan 308
+/artikel/cara-memilih-paket-outbound-malang/ /artikel/cara-memilih-paket-outbound-malang 308
+/artikel-cara-memilih-paket-offroad-batu /artikel/cara-memilih-paket-outbound-malang 308
+/artikel/faktor-harga-paket-outbound-malang/ /artikel/faktor-harga-paket-outbound-malang 308
+/artikel-faktor-harga-paket-offroad-batu /artikel/faktor-harga-paket-outbound-malang 308
+/artikel/outbound-team-building-malang-gathering-perusahaan/ /artikel/outbound-team-building-malang-gathering-perusahaan 308
+/artikel-outbound-team-building-batu-gathering-perusahaan /artikel/outbound-team-building-malang-gathering-perusahaan 308
+/artikel/outbound-rafting-atau-paintball-malang/ /artikel/outbound-rafting-atau-paintball-malang 308
+/artikel-offroad-rafting-atau-paintball /artikel/outbound-rafting-atau-paintball-malang 308
+/artikel/persiapan-ikut-outbound-malang/ /artikel/persiapan-ikut-outbound-malang 308
+/artikel-persiapan-ikut-offroad-batu /artikel/persiapan-ikut-outbound-malang 308
+/artikel/outbound-malang-atau-bromo-sunrise/ /artikel/outbound-malang-atau-bromo-sunrise 308
+/artikel-bromo-sunrise-atau-offroad-batu /artikel/outbound-malang-atau-bromo-sunrise 308
